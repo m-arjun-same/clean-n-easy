@@ -20,17 +20,13 @@
   </div>
 </div>
 
-<header class="header" id="header">
-  <a class="logo" href="#top" data-scroll>Clean n Easy<sup>®</sup></a>
-  <nav class="header_nav" aria-label="Main">
-    <a href="#work" data-scroll>Work</a>
-    <a href="#services" data-scroll>Services</a>
-    <a href="#prices" data-scroll>Prices</a>
-    <a href="#contact" data-scroll>Contact</a>
-  </nav>
-  <div class="header_actions">
-    <a class="btn btn_dark header_cta" href="#" data-book>Book a detail <span class="arr">→</span></a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+<header class="hud">
+  <a class="hud_logo" href="#top" data-scroll aria-label="Clean n Easy — home">CE</a>
+  <div class="hud_actions">
+    <a class="hud_wa" href="https://wa.me/17133024558" target="_blank" rel="noopener" aria-label="WhatsApp us">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+    </a>
+    <button class="hud_menu" id="burger" aria-label="Open menu" aria-expanded="false">Menu <span class="hud_bars"><i></i><i></i></span></button>
   </div>
 </header>
 
@@ -49,105 +45,93 @@
   </div>
 </div>
 
+<button class="tourpill" id="tourPill" hidden>■ Stop tour</button>
+
 <main id="top">
 
-  <!-- 1 HERO -->
+  <!-- 1 HERO (dark) -->
   <section class="hero" data-hero>
-    <p class="hero_kicker reveal">Luxury Detail Shop · Rosharon, Texas</p>
-    <h1 class="hero_type" id="heroType">We detail<br/>Your Car.</h1>
-    <div class="hero_meta reveal">
-      <p class="hero_claim">We bring your car back to the level it deserves: hand washed, corrected and coated — a shine that turns heads and a finish that lasts.</p>
-      <div class="hero_rating">
-        <span class="stars" aria-hidden="true">★★★★★</span>
-        <span>Grand Opening · November 21</span>
+    <h1 class="hero_type" id="heroType">
+      <span class="hl hl1">WE DETAIL</span>
+      <span class="hl hl2">YOUR</span>
+      <span class="hl hl3">CAR.</span>
+    </h1>
+    <figure class="hero_card" id="heroCard" aria-hidden="true">
+      <img src="assets/img/handwash.jpg" alt=""/>
+      <img src="assets/img/polish.jpg" alt=""/>
+      <figcaption>DETAIL LIKE A PRO</figcaption>
+    </figure>
+    <div class="hero_bottom">
+      <p class="hero_claim">We bring your car back to the level it deserves: hand washed, corrected and coated — a finish that flashes, and premium care that brings you back.</p>
+      <div class="hero_ctas">
+        <a class="btn btn_white" href="#" data-book>Book a detail <span class="arr">→</span></a>
+        <button class="btn btn_outline" id="tourStart">▶ Quick tour · 20 sec</button>
       </div>
     </div>
-    <figure class="hero_media shutter reveal">
-      <img src="assets/img/hero.jpg" alt="Glossy blue BMW after a full detail at Clean n Easy" fetchpriority="high"/>
-      <figcaption class="hero_chip">Free spray wax with the grand-opening flyer</figcaption>
-    </figure>
-    <p class="hero_strip reveal">Hand Wash &nbsp;·&nbsp; Paint Correction &nbsp;·&nbsp; Ceramic Coating &nbsp;·&nbsp; Interior Detailing &nbsp;·&nbsp; Tire &amp; Wheel Cleaning</p>
   </section>
 
-  <!-- 2 REEL -->
-  <section class="reel">
-    <div class="sec_head reveal">
-      <h2>Quick tour</h2>
-      <p>Five ways we flash a car — drag through the bay.</p>
-    </div>
-    <div class="reel_track" id="reelTrack">
-      <figure class="reel_card"><img src="assets/img/handwash.jpg" alt="Hand washing a black Porsche with a wash mitt" loading="lazy"/><figcaption><b>01</b> Hand Wash &amp; Detail</figcaption></figure>
-      <figure class="reel_card"><img src="assets/img/polish.jpg" alt="Machine polishing a black car in the detailing bay" loading="lazy"/><figcaption><b>02</b> Paint Correction</figcaption></figure>
-      <figure class="reel_card"><img src="assets/img/bmw2.jpg" alt="Ceramic-coated Mercedes-AMG with a deep gloss" loading="lazy"/><figcaption><b>03</b> Ceramic Coating</figcaption></figure>
-      <figure class="reel_card"><img src="assets/img/interior.jpg" alt="Treating a leather car interior" loading="lazy"/><figcaption><b>04</b> Interior Detailing</figcaption></figure>
-      <figure class="reel_card"><img src="assets/img/mustang.jpg" alt="Clean wheels and tires on a Mustang" loading="lazy"/><figcaption><b>05</b> Tire &amp; Wheel Cleaning</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- 3 CLAIM -->
+  <!-- 2 CLAIM (dark) -->
   <section class="claim">
     <h2 class="reveal">Your car is premium.<br/>Its shine is not.</h2>
-    <p class="reveal">That is exactly the gap we close. Clean n Easy is the luxury detail shop for drivers in Rosharon who want more than a wash — premium care, unmatched quality, done by hand, finished like a pro.</p>
-    <a class="btn btn_accent reveal" href="#" data-book>Book your detail <span class="arr">→</span></a>
+    <div class="claim_side reveal">
+      <p>That is exactly the gap we close. Clean n Easy is the luxury detail shop for drivers in Rosharon, Texas — grand opening November 21, fully open and back to serve.</p>
+      <a class="ulink" href="#work" data-scroll>Get to know us <span class="arr">→</span></a>
+    </div>
   </section>
 
-  <!-- 4 CASES / WORK -->
+  <!-- 3 CASES (light) -->
   <section class="cases" id="work">
     <div class="sec_head reveal">
       <h2>Already detailed.</h2>
-      <p>Fresh out of the bay — with what each one got.</p>
+      <p>Four fresh out of the bay, with what happened to each one.</p>
     </div>
-    <div class="cases_grid">
-      <a class="case reveal" href="#" data-book>
-        <figure class="shutter"><img src="assets/img/porsche.jpg" alt="Black Porsche Panamera after a full detail" loading="lazy"/></figure>
-        <h3>Porsche Panamera</h3>
-        <p>Full detail — the walkaround everyone stops for.</p>
-      </a>
-      <a class="case reveal" href="#" data-book>
-        <figure class="shutter"><img src="assets/img/audi.jpg" alt="Blue BMW 4 Series coupe detailed" loading="lazy"/></figure>
-        <h3>BMW 4 Series</h3>
-        <p>Hand wash &amp; detail — showroom gloss, by hand.</p>
-      </a>
-      <a class="case reveal" href="#" data-book>
-        <figure class="shutter"><img src="assets/img/lambo.jpg" alt="Red Ferrari LaFerrari after paint correction" loading="lazy"/></figure>
-        <h3>Ferrari LaFerrari</h3>
-        <p>Paint correction — swirls out, mirror in.</p>
-      </a>
-      <a class="case reveal" href="#" data-book>
-        <figure class="shutter"><img src="assets/img/bmw2.jpg" alt="Red Mercedes-AMG GT after ceramic coating" loading="lazy"/></figure>
-        <h3>Mercedes-AMG GT</h3>
-        <p>Ceramic coating — deep gloss that stays.</p>
-      </a>
-    </div>
+
+    <article class="case reveal">
+      <figure class="shutter"><img src="assets/img/porsche.jpg" alt="Black Porsche Panamera after a full detail" loading="lazy"/><span class="sticker">DETAILED.</span></figure>
+      <div class="case_meta"><div><h3>Porsche Panamera</h3><p class="tags">FULL DETAIL · INTERIOR · EXTERIOR</p></div><p class="metric">The walkaround everyone stops for.</p></div>
+    </article>
+
+    <article class="case reveal">
+      <figure class="shutter"><img src="assets/img/audi.jpg" alt="Blue BMW 4 Series coupe detailed" loading="lazy"/><span class="sticker">DETAILED.</span></figure>
+      <div class="case_meta"><div><h3>BMW 4 Series</h3><p class="tags">HAND WASH · TIRE SHINE</p></div><p class="metric">Showroom gloss, done by hand.</p></div>
+    </article>
+
+    <article class="case reveal">
+      <figure class="shutter"><img src="assets/img/lambo.jpg" alt="Red Ferrari LaFerrari after paint correction" loading="lazy"/><span class="sticker">DETAILED.</span></figure>
+      <div class="case_meta"><div><h3>Ferrari LaFerrari</h3><p class="tags">PAINT CORRECTION · POLISH</p></div><p class="metric">Swirls out, mirror in.</p></div>
+    </article>
+
+    <article class="case reveal">
+      <figure class="shutter"><img src="assets/img/bmw2.jpg" alt="Red Mercedes-AMG GT after ceramic coating" loading="lazy"/><span class="sticker">DETAILED.</span></figure>
+      <div class="case_meta"><div><h3>Mercedes-AMG GT</h3><p class="tags">CERAMIC COATING · PROTECTION</p></div><p class="metric">Deep gloss that stays.</p></div>
+    </article>
   </section>
 
-  <!-- 5 WALL -->
+  <!-- 4 WALL (dark) -->
   <section class="wall">
-    <h2 class="reveal">Cars leave here shining</h2>
-    <div class="wall_grid">
-      <figure class="w1 shutter reveal"><img src="assets/img/wash.jpg" alt="Foam hand wash in progress" loading="lazy"/></figure>
-      <figure class="w2 shutter reveal"><img src="assets/img/corvette.jpg" alt="Blue Chevrolet Camaro SS detailed" loading="lazy"/></figure>
-      <figure class="w3 shutter reveal"><img src="assets/img/polish.jpg" alt="Polishing a car by machine" loading="lazy"/></figure>
-      <figure class="w4 shutter reveal"><img src="assets/img/mustang.jpg" alt="Ford Mustang front" loading="lazy"/></figure>
-      <figure class="w5 shutter reveal"><img src="assets/img/bmw2.jpg" alt="Mercedes-AMG with ceramic gloss" loading="lazy"/></figure>
-      <figure class="w6 shutter reveal"><img src="assets/img/porsche.jpg" alt="Porsche on the road" loading="lazy"/></figure>
-      <figure class="w7 shutter reveal"><img src="assets/img/lambo.jpg" alt="Ferrari LaFerrari detailed" loading="lazy"/></figure>
-      <figure class="w8 shutter reveal"><img src="assets/img/audi.jpg" alt="BMW coupe detailed and shining" loading="lazy"/></figure>
+    <h2 class="wall_title reveal">CARS LEAVE<br/>HERE SHINING</h2>
+    <div class="wall_stack">
+      <figure class="shutter reveal"><img src="assets/img/wash.jpg" alt="Nissan GT-R being pressure washed" loading="lazy"/></figure>
+      <figure class="shutter reveal off"><img src="assets/img/hero.jpg" alt="White BMW M5 detailed" loading="lazy"/></figure>
+      <figure class="shutter reveal"><img src="assets/img/corvette.jpg" alt="Blue Chevrolet Camaro SS in Texas desert light" loading="lazy"/></figure>
+      <figure class="shutter reveal off"><img src="assets/img/mustang.jpg" alt="Ford Mustang front after detailing" loading="lazy"/></figure>
+      <figure class="shutter reveal"><img src="assets/img/interior.jpg" alt="Leather interior being treated" loading="lazy"/></figure>
     </div>
+    <a class="btn btn_white reveal" href="#" data-book>Book your slot <span class="arr">→</span></a>
   </section>
 
-  <!-- 6 SERVICES -->
+  <!-- 5 SERVICES (dark, giant type) -->
   <section class="services" id="services">
-    <div class="sec_head reveal">
+    <div class="sec_head light reveal">
       <h2>The full programme.</h2>
       <p>Everything a luxury car needs, under one roof in Rosharon.</p>
     </div>
     <div class="svc_list">
-      <a class="svc reveal" href="#" data-book><span class="svc_no">01</span><span class="svc_name">Hand Wash &amp; Detail</span><span class="svc_desc">Washed the right way: by hand, panel by panel, inside and out.</span><span class="arr">→</span></a>
-      <a class="svc reveal" href="#" data-book><span class="svc_no">02</span><span class="svc_name">Paint Correction</span><span class="svc_desc">Swirls, scratches and dull paint polished back to a mirror.</span><span class="arr">→</span></a>
-      <a class="svc reveal" href="#" data-book><span class="svc_no">03</span><span class="svc_name">Ceramic Coating</span><span class="svc_desc">Long-lasting protection with a deep, wet gloss.</span><span class="arr">→</span></a>
-      <a class="svc reveal" href="#" data-book><span class="svc_no">04</span><span class="svc_name">Interior Detailing</span><span class="svc_desc">Deep-cleaned, conditioned and fresh — every corner inside.</span><span class="arr">→</span></a>
-      <a class="svc reveal" href="#" data-book><span class="svc_no">05</span><span class="svc_name">Tire &amp; Wheel Cleaning</span><span class="svc_desc">Wheels, tires and shine — the finishing touch that shows.</span><span class="arr">→</span></a>
+      <a class="svc reveal" href="#" data-book><span class="svc_name">HAND WASH</span><span class="svc_desc">By hand, panel by panel — never a tunnel.</span><span class="arr">→</span></a>
+      <a class="svc reveal" href="#" data-book><span class="svc_name">PAINT FIX</span><span class="svc_desc">Correction: swirls and scratches polished to a mirror.</span><span class="arr">→</span></a>
+      <a class="svc reveal" href="#" data-book><span class="svc_name">CERAMIC</span><span class="svc_desc">Coating with a deep, wet gloss that lasts.</span><span class="arr">→</span></a>
+      <a class="svc reveal" href="#" data-book><span class="svc_name">INTERIOR</span><span class="svc_desc">Deep-cleaned and conditioned, every corner inside.</span><span class="arr">→</span></a>
+      <a class="svc reveal" href="#" data-book><span class="svc_name">WHEELS</span><span class="svc_desc">Tire &amp; wheel cleaning — the finish that shows.</span><span class="arr">→</span></a>
     </div>
 
     <div class="price_card reveal" id="prices">
@@ -159,15 +143,15 @@
         <div><span>Cars</span><b>$35</b></div>
         <div><span>Trucks</span><b>$50</b></div>
       </div>
-      <a class="btn btn_light" href="#" data-book>Book at this price <span class="arr">→</span></a>
+      <a class="btn btn_white" href="#" data-book>Book at this price <span class="arr">→</span></a>
     </div>
   </section>
 
-  <!-- 7 JURY / PROMISES -->
+  <!-- 6 JURY (dark, giant quotes) -->
   <section class="jury">
-    <div class="sec_head reveal">
-      <h2>The jury is shining.<br/>Our drivers too.</h2>
-      <p>Fully open — and back to serve. This is the standard every car leaves with.</p>
+    <div class="sec_head light reveal">
+      <h2>The jury is shining. Our drivers too.</h2>
+      <p>Fully open — and back to serve. The standard every car leaves with.</p>
     </div>
     <div class="chips reveal">
       <span class="chip">Grand Opening · Nov 21</span>
@@ -176,26 +160,35 @@
       <span class="chip">Detail Like a Pro</span>
     </div>
     <div class="quotes">
-      <blockquote class="reveal"><p>“Drive clean. Ride easy. That is the whole promise — and we keep it on every car.”</p><cite>— The Clean n Easy way</cite></blockquote>
-      <blockquote class="reveal"><p>“Premium care. Unmatched quality. No shortcuts, no rushed bays.”</p><cite>— Our standard, from the flyer</cite></blockquote>
-      <blockquote class="reveal"><p>“Hand wash, tire shine, interior &amp; exterior — full service, one stop in Rosharon.”</p><cite>— What full service means here</cite></blockquote>
+      <blockquote class="reveal">
+        <p>Drive clean. Ride easy. That is the whole promise — and we keep it on every single car that rolls in.</p>
+        <footer><span class="who"><b>The Clean n Easy way</b><i>Our promise, from the flyer</i></span><a class="ulink" href="#services" data-scroll>See the service <span class="arr">→</span></a></footer>
+      </blockquote>
+      <blockquote class="reveal">
+        <p>Premium care. Unmatched quality. No shortcuts, no rushed bays, no tunnel wash touching your paint.</p>
+        <footer><span class="who"><b>Our standard</b><i>Hand wash &amp; detail, Rosharon TX</i></span><a class="ulink" href="#services" data-scroll>See the service <span class="arr">→</span></a></footer>
+      </blockquote>
+      <blockquote class="reveal">
+        <p>Hand wash, tire shine, interior &amp; exterior — full service, one stop, cars $35 and trucks $50.</p>
+        <footer><span class="who"><b>Full service</b><i>What the price includes</i></span><a class="ulink" href="#prices" data-scroll>See the prices <span class="arr">→</span></a></footer>
+      </blockquote>
     </div>
   </section>
 
-  <!-- 8 FOOTER CTA -->
+  <!-- 7 FOOTER (dark) -->
   <footer class="footer" id="contact">
-    <h2 class="reveal">Ready to shine?</h2>
-    <p class="reveal">Free, no-pressure booking — tell us your car and what it needs, we handle the rest.</p>
-    <div class="footer_ctas reveal">
-      <a class="btn btn_accent" href="#" data-book>Book a detail <span class="arr">→</span></a>
-      <a class="btn btn_ghost" href="https://wa.me/17133024558" target="_blank" rel="noopener">WhatsApp us <span class="arr">→</span></a>
+    <div class="cta reveal">
+      <h2>Ready to shine?</h2>
+      <p>Time to close the gap. Send a non-binding booking — we reply within 24 hours, usually much faster.</p>
+      <a class="btn btn_white" href="#" data-book>Book now <span class="arr">→</span></a>
     </div>
     <div class="footer_grid">
-      <div><b>Visit</b><span>15098 Highway 6<br/>Rosharon, TX 77583<br/>Behind Domino's &amp; Allstate</span></div>
-      <div><b>Call / WhatsApp</b><a href="tel:+17133024558">+1 713 302 4558</a><span>Instagram @cleaneasy00</span></div>
-      <div><b>Services</b><span>Hand Wash &amp; Detail<br/>Paint Correction · Ceramic Coating<br/>Interior · Tire &amp; Wheel</span></div>
+      <div><h4>SERVICES</h4><a href="#services" data-scroll>Hand Wash &amp; Detail</a><a href="#services" data-scroll>Paint Correction</a><a href="#services" data-scroll>Ceramic Coating</a><a href="#services" data-scroll>Interior Detailing</a><a href="#services" data-scroll>Tire &amp; Wheel Cleaning</a></div>
+      <div><h4>SHOP</h4><a href="#work" data-scroll>Work</a><a href="#prices" data-scroll>Prices</a><a href="#top" data-scroll>Grand Opening</a></div>
+      <div><h4>CONTACT</h4><a href="tel:+17133024558">+1 713 302 4558</a><a href="https://wa.me/17133024558" target="_blank" rel="noopener">WhatsApp</a><span>15098 Highway 6, Rosharon, TX 77583</span><span>Behind Domino's &amp; Allstate</span></div>
+      <div><h4>SOCIAL</h4><span>Instagram @cleaneasy00</span><span>Facebook: Clean Easy detail shop</span></div>
+      <div><h4>DETAILING IN YOUR AREA</h4><span>Rosharon · Texas</span><span>Highway 6</span></div>
     </div>
-    <div class="footer_word" aria-hidden="true">CLEAN N EASY</div>
     <div class="footer_base"><span>© 2026 Clean n Easy Luxury Detail Shop</span><span>Drive Clean · Ride Easy</span></div>
   </footer>
 </main>
