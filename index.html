@@ -7,7 +7,7 @@
 <meta name="description" content="Clean n Easy Luxury Detail Shop — hand wash, paint correction, ceramic coating, interior detailing and tire & wheel cleaning in Rosharon, Texas. Drive Clean. Ride Easy."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Luckiest+Guy&family=Permanent+Marker&display=swap" rel="stylesheet"/>
 <script type="importmap">
 { "imports": {
   "three": "./js/vendor/three/three.module.js",
@@ -62,30 +62,16 @@
 
 <main id="top">
 
-  <!-- 1 SHOWCASE HERO — 3D car centre, background colour follows the car -->
-  <section class="showcase" id="showcase" style="background:#D71927">
-    <div class="show_top">
-      <div class="show_title">
-        <p class="show_eyebrow">CLEAN N EASY · LUXURY DETAIL SHOP</p>
-        <h1 class="show_name" id="carName">MCLAREN SENNA</h1>
-        <p class="show_tag" id="carTag">CERAMIC COATING — DEEP GLOSS</p>
-      </div>
-      <div class="show_ctas">
-        <a class="btn btn_glass" href="#" data-book>Book a detail</a>
-        <a class="btn btn_glass" href="#services" data-scroll>View services</a>
-      </div>
-    </div>
-    <div class="show_stage" id="showStage">
-      <canvas id="carCanvas" aria-label="3D car — drag to rotate"></canvas>
-      <img class="show_fallback" id="carFallback" src="assets/img/bmw2.jpg" alt="Red sports car after a ceramic coating"/>
-      <div class="show_ring" aria-hidden="true"></div>
-      <p class="show_loading" id="carLoading">Loading the car…</p>
-      <div class="show_controls">
-        <button class="show_arrow" id="carPrev" aria-label="Previous car">‹</button>
-        <div class="show_dots" id="carDots" role="tablist" aria-label="Choose a car"></div>
-        <button class="show_arrow" id="carNext" aria-label="Next car">›</button>
-      </div>
-    </div>
+  <!-- 1 WASH HERO — LET'S WASH N' ROLL: top-down car over giant type on water -->
+  <section class="washhero" id="top">
+    <div class="wash_ring" aria-hidden="true"></div>
+    <h1 class="wash_title">
+      <span class="wash_lets">LET'S</span>
+      <span class="wash_main">WASH N'</span>
+      <span class="wash_roll">ROLL</span>
+    </h1>
+    <img class="wash_car" src="assets/img/top-gtr.png" alt="White sports car from above, fresh out of the wash"/>
+    <p class="wash_sub">CLEAN N EASY · LUXURY DETAIL SHOP · ROSHARON, TEXAS</p>
   </section>
 
   <!-- 2 CLAIM (dark) -->
@@ -284,7 +270,6 @@
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
-<script type="module" src="js/showcase.js"></script>
 <script type="module" src="js/picker.js"></script>
 </body>
 </html>
