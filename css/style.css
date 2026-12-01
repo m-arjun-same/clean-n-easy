@@ -24,18 +24,24 @@ button{font:inherit}
 @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
 .loader_tag{font-size:.72rem;letter-spacing:.32em;color:var(--muted-d)}
 
-/* HUD: logo left (after hero), WhatsApp + Menu pill right — like the reference */
-.hud{position:fixed;top:0;left:0;right:0;z-index:120;display:flex;justify-content:space-between;align-items:flex-start;padding:1.1rem var(--h-pad);pointer-events:none}
+/* Top bar — like the reference: emblem left, links centre, circle button right, hairline under */
+.hud{position:fixed;top:0;left:0;right:0;z-index:120;display:flex;justify-content:space-between;align-items:center;padding:.85rem var(--h-pad);pointer-events:none;border-bottom:1px solid #ffffff2b;transition:background .4s,border-color .4s}
 .hud>*{pointer-events:auto}
-.hud_logo{width:52px;height:52px;border:1.5px solid var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:var(--light);opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .4s,border-color .4s,color .4s}
-body.scrolled .hud_logo{opacity:1;transform:none}
+body.scrolled .hud{background:#0b0f10b8;backdrop-filter:blur(10px)}
+body.scrolled.on-light .hud{background:#f1f0ebc9}
+body.on-light .hud{border-bottom-color:#232e3026}
+.hud_logo{width:48px;height:48px;border:1.5px solid var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:var(--light);transition:border-color .4s,color .4s;flex-shrink:0}
 body.on-light .hud_logo{border-color:var(--ink);color:var(--ink)}
-.hud_actions{display:flex;gap:.6rem;align-items:center}
-.hud_wa{width:48px;height:48px;border-radius:50%;background:var(--light);color:var(--dark);display:none;align-items:center;justify-content:center}
-.hud_menu{display:inline-flex;align-items:center;gap:.7rem;height:48px;padding:0 1.3rem;border-radius:999px;border:1px solid var(--line-ds);background:#0b0f1073;backdrop-filter:blur(8px);color:var(--light);font-weight:600;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
-body.on-light .hud_menu{border-color:var(--line-strong,#232e3094);color:var(--ink);background:#f1f0eb73}
-.hud_bars{display:inline-flex;flex-direction:column;gap:5px}
-.hud_bars i{display:block;width:16px;height:2px;background:currentColor}
+.hud_nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2.6rem}
+.hud_nav a{color:#ffffffe8;font-size:.93rem;font-weight:500;letter-spacing:.02em;transition:opacity .3s,color .4s}
+.hud_nav a:hover{opacity:.65}
+body.on-light .hud_nav a{color:var(--ink)}
+.hud_actions{display:flex;gap:1.1rem;align-items:center}
+.hud_book{width:46px;height:46px;border-radius:50%;border:1.5px solid #ffffffa8;background:transparent;color:var(--light);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,color .4s,border-color .4s}
+.hud_book:hover{background:#ffffff24}
+body.on-light .hud_book{border-color:var(--ink);color:var(--ink)}
+.hud_menu_link{background:none;border:none;color:var(--light);font:inherit;font-size:.93rem;font-weight:500;cursor:pointer;padding:.4rem 0;transition:color .4s}
+body.on-light .hud_menu_link{color:var(--ink)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:.6rem;height:48px;padding:0 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,color .3s;white-space:nowrap;background:none;color:inherit}
@@ -89,21 +95,20 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 #carCanvas:active{cursor:grabbing}
 .show_fallback{position:absolute;inset:8% 12%;width:76%;height:84%;object-fit:cover;border-radius:6px}
 .show_fallback[hidden]{display:none}
-.show_ring{position:absolute;left:50%;bottom:9%;width:min(880px,86%);aspect-ratio:4.4/1;transform:translateX(-50%);border:1.5px solid #ffffff9e;border-radius:50%;pointer-events:none}
+.show_ring{position:absolute;left:50%;bottom:5%;width:min(1020px,94%);aspect-ratio:4.6/1;transform:translateX(-50%);border:1.5px solid #ffffff9e;border-radius:50%;pointer-events:none}
 .show_loading{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);letter-spacing:.24em;font-size:.75rem;color:#ffffffe0;text-transform:uppercase}
-.show_controls{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:1.1rem;margin-top:.4rem}
+.show_controls{position:absolute;z-index:5;left:50%;bottom:1.5%;transform:translateX(-50%);display:flex;align-items:center;gap:.7rem}
 .show_arrow{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff8c;background:#ffffff14;color:var(--light);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .3s,transform .3s}
 .show_arrow:hover{background:#ffffff2b;transform:scale(1.06)}
-.show_dots{display:flex;gap:.55rem}
+.show_dots{display:none;gap:.55rem}
 .show_dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid #ffffffb8;background:transparent;cursor:pointer;padding:0;transition:background .3s,transform .3s}
 .show_dots button.on{background:#fff;transform:scale(1.25)}
-.show_bottom{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;flex-wrap:wrap;margin-top:1.6rem}
-.show_bottom p{max-width:42ch;font-size:.98rem;color:#fffffff2}
+@media (max-width:1100px){.hud_nav{display:none}}
 
 /* 2 CLAIM — dark, headline left, side copy right-bottom */
-.claim{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:end}
+.claim{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:end;background:#1686A8;max-width:none;padding-inline:max(var(--h-pad),calc((100% - var(--max))/2 + var(--h-pad)));color:#fff}
 .claim h2{font-size:4rem;font-weight:800;line-height:var(--lh-heading);letter-spacing:-.02em}
-.claim_side p{color:var(--muted-d);margin-bottom:1.6rem;max-width:36ch}
+.claim .claim_side p{color:#ffffffd9;margin-bottom:1.6rem;max-width:36ch}
 .claim_side .ulink{color:var(--light)}
 
 /* 3 CASES — the one light section */
@@ -126,14 +131,52 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 .case figure.shutter{overflow:hidden}
 .case figure.shutter.on{overflow:visible}
 
-/* 4 WALL — dark, giant title over stacked large images */
-.wall_title{font-size:clamp(3rem,8.5vw,8rem);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;position:relative;z-index:3;margin-bottom:-.35em}
-.wall_stack{display:flex;flex-direction:column;gap:1.25rem}
-.wall_stack figure{width:66%;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--dark2)}
-.wall_stack figure.off{align-self:flex-end}
-.wall .btn{margin-top:3rem}
+/* 4 PICKER — cocoa band, dark Mazda-style panel: 3D car + trim cards */
+.picker{background:#8B5A3C;max-width:none;padding-inline:max(var(--h-pad),calc((100% - var(--max))/2 + var(--h-pad)))}
+.picker_panel{background:#101214;border-radius:22px;padding:1.6rem 2rem 2.2rem;color:#f3f4f1;box-shadow:0 40px 80px #00000055}
+.picker_top{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#ffffffb8;font-size:.85rem;margin-bottom:1.2rem}
+.picker_brand{font-weight:600;letter-spacing:.14em;color:#fff}
+.picker_back{color:#ffffffb8;transition:color .3s}
+.picker_back:hover{color:#fff}
+.picker_icons{display:flex;gap:.6rem}
+.picker_icons a,.picker_icons button{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff30;display:flex;align-items:center;justify-content:center;color:#fff;background:transparent;cursor:pointer}
+.picker_grid{display:grid;grid-template-columns:1.25fr .9fr;gap:2.5rem;align-items:start}
+.picker_name{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.picker_stage{position:relative;height:340px;margin-top:.5rem}
+#pickCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#pickCanvas:active{cursor:grabbing}
+.picker_loading{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);letter-spacing:.24em;font-size:.72rem;text-transform:uppercase;color:#ffffffb8}
+.picker_stats{display:flex;gap:2.8rem;margin-top:1rem;border-top:1px solid #ffffff1c;padding-top:1.2rem;flex-wrap:wrap}
+.pstat b{display:block;font-size:1.45rem;font-weight:600}
+.pstat span{font-size:.78rem;color:#ffffff9e}
+.picker_right{background:#17191c;border-radius:16px;padding:1.4rem}
+.picker_label{font-size:.95rem;font-weight:600;margin-bottom:1rem;color:#fff}
+.picker_cards{display:flex;flex-direction:column;gap:.9rem}
+.pick_card{display:flex;align-items:center;gap:1rem;background:#1e2126;border:1.5px solid transparent;border-radius:14px;padding:.6rem .9rem;cursor:pointer;color:#fff;text-align:left;transition:border-color .3s,background .3s;width:100%;font:inherit}
+.pick_card img{width:110px;height:auto;flex-shrink:0}
+.pick_card span{font-weight:600}
+.pick_card i{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1.5px solid #ffffff59;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1.05rem;flex-shrink:0}
+.pick_card.on{border-color:#ffffff73;background:#26292f}
+.picker_buy{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.4rem;border-top:1px solid #ffffff1c;padding-top:1.3rem;flex-wrap:wrap}
+.picker_price small{display:block;color:#ffffff9e;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}
+.picker_price b{font-size:1.15rem}
+.picker .btn_white{background:var(--light);color:var(--dark)}
+@media (max-width:1100px){
+  .picker_grid{grid-template-columns:1fr}
+  .picker_stage{height:280px}
+}
+@media (max-width:720px){
+  .picker_panel{padding:1.2rem 1.1rem 1.6rem}
+  .picker_back{display:none}
+  .picker_stats{gap:1.4rem}
+  .pstat b{font-size:1.12rem}
+  .pick_card img{width:84px}
+  .picker_stage{height:230px}
+}
 
-/* 5 SERVICES — dark, giant caps rows */
+/* 5 SERVICES — crimson band, giant caps rows */
+.services{background:#D71927;max-width:none;padding-inline:max(var(--h-pad),calc((100% - var(--max))/2 + var(--h-pad)))}
+.services .svc_desc{color:#ffffffd9}
 .svc_list{border-top:1px solid var(--line-d)}
 .svc{display:flex;align-items:baseline;gap:2rem;padding:1.6rem .5rem;border-bottom:1px solid var(--line-d);transition:padding-left .3s}
 .svc:hover{padding-left:1.25rem}
@@ -209,7 +252,7 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 @keyframes rise{to{transform:translateY(-115vh) translateX(14px)}}
 
 /* 7 FOOTER — dark */
-footer.footer{padding-bottom:2rem;border-top:1px solid var(--line-d)}
+footer.footer{padding-bottom:2rem;border-top:1px solid var(--line-d);background:#22150B;max-width:none;padding-inline:max(var(--h-pad),calc((100% - var(--max))/2 + var(--h-pad)))}
 .cta{text-align:center;padding:3rem 0 5rem}
 .cta h2{font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;line-height:var(--lh-heading)}
 .cta p{color:var(--muted-d);max-width:52ch;margin:1.4rem auto 2.4rem}
@@ -241,24 +284,19 @@ dialog.book form .btn{width:100%;justify-content:center;margin-top:.4rem}
   .claim{grid-template-columns:1fr;align-items:start}
   .case figure,.case_meta{width:100%}
   .sticker{right:.8rem}
-  .wall_stack figure{width:88%}
   .rate_cards{grid-template-columns:1fr;max-width:480px;gap:4.5rem;padding-top:1.5rem}
   .footer_grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
   :root{--h-pad:1.25rem}
   section,footer.footer{padding:4.5rem var(--h-pad)}
-  .hud{padding:1rem var(--h-pad)}
-  .hud_logo{width:46px;height:46px}
-  .hud_wa{display:flex;width:44px;height:44px}
-  .hud_menu{height:44px;padding:0 1.05rem}
-  .hud_menu{font-size:0}
-  .hud_menu .hud_bars{gap:6px}
+  .hud{padding:.8rem var(--h-pad)}
+  .hud_logo{width:44px;height:44px}
+  .hud_book{width:42px;height:42px}
   .showcase{padding-top:5.5rem}
   .show_top{flex-wrap:wrap}
   .show_stage{min-height:300px}
   .show_ctas .btn{flex:1;justify-content:center}
-  .show_bottom .btn{width:100%;justify-content:center}
   .sec_head h2,.claim h2{font-size:2.1rem}
   .sec_head{margin-bottom:2.2rem}
   .case{margin-bottom:3.5rem}
@@ -266,7 +304,6 @@ dialog.book form .btn{width:100%;justify-content:center;margin-top:.4rem}
   .case_meta{flex-direction:column;align-items:flex-start;gap:.6rem}
   .metric{white-space:normal}
   .case h3{font-size:1.5rem}
-  .wall_stack figure{width:100%}
   .svc{flex-wrap:wrap;gap:.4rem 1rem}
   .svc_desc{margin-left:0;text-align:left;order:3;flex-basis:100%}
   .price_card{padding:2rem 1.5rem;gap:1.75rem}

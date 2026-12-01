@@ -114,7 +114,8 @@ document.documentElement.classList.add('js');
       onUpdate: function(){ if (lenis) lenis.scrollTo(proxy.y, { immediate: true }); else scrollTo(0, proxy.y); },
       onComplete: stopTour });
   }
-  document.getElementById('tourStart').addEventListener('click', startTour);
+  var tourBtn = document.getElementById('tourStart');
+  if (tourBtn) tourBtn.addEventListener('click', startTour);
   pill.addEventListener('click', stopTour);
   addEventListener('wheel', function(){ if (tourTween) stopTour(); }, { passive: true });
   addEventListener('touchstart', function(){ if (tourTween) stopTour(); }, { passive: true });

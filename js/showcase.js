@@ -2,7 +2,6 @@
    Cars: the shop's downloaded GLB assets, web-compressed. Colours: the
    teal / crimson / cocoa combination Buddy picked, + the shop's gold. */
 const CARS = [
-  { name: 'FERRARI F40',            tag: 'PAINT CORRECTION — MIRROR FINISH',   color: '#D71927', model: 'assets/models/ferrari-f40.glb',            img: 'assets/img/lambo.jpg' },
   { name: 'MCLAREN SENNA',          tag: 'CERAMIC COATING — DEEP GLOSS',       color: '#1686A8', model: 'assets/models/mclaren-senna.glb',          img: 'assets/img/bmw2.jpg' },
   { name: 'LAMBORGHINI GALLARDO',   tag: 'FULL DETAIL — INSIDE & OUT',         color: '#8B5A3C', model: 'assets/models/lamborghini-gallardo-lp560.glb', img: 'assets/img/hero.jpg' },
   { name: 'NISSAN GT-R R35',        tag: 'HAND WASH & DETAIL — BY HAND',       color: '#E3A008', model: 'assets/models/nissan-skyline-gtr-r35.glb', img: 'assets/img/wash.jpg' }
@@ -51,9 +50,9 @@ async function init3D() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 
-  const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
-  camera.position.set(4.6, 1.7, 5.4);
-  camera.lookAt(0, .45, 0);
+  const camera = new THREE.PerspectiveCamera(33, 1, .1, 100);
+  camera.position.set(5.0, 1.5, 4.6);
+  camera.lookAt(0, .42, 0);
 
   scene.add(new THREE.AmbientLight(0xffffff, .5));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(5, 8, 4); scene.add(key);
@@ -63,7 +62,7 @@ async function init3D() {
   loader.setMeshoptDecoder(MeshoptDecoder);
   const cache = new Map();
   const group = new THREE.Group(); scene.add(group);
-  let current = null, spin = .0035, targetRot = -.55, dragging = false, lastX = 0, vel = 0;
+  let current = null, spin = 0, targetRot = .25, dragging = false, lastX = 0, vel = 0;
 
   async function load(i) {
     if (!cache.has(i)) cache.set(i, (async () => {
@@ -71,7 +70,7 @@ async function init3D() {
       const obj = gltf.scene;
       const box = new THREE.Box3().setFromObject(obj);
       const size = box.getSize(new THREE.Vector3());
-      const scale = 4.9 / Math.max(size.x, size.z);
+      const scale = 5.7 / Math.max(size.x, size.z);
       obj.scale.setScalar(scale);
       const c = box.getCenter(new THREE.Vector3());
       obj.position.set(-c.x * scale, -box.min.y * scale, -c.z * scale);
@@ -118,7 +117,7 @@ async function init3D() {
 
   show(0);
   /* warm the cache for the rest while the first car is on stage */
-  setTimeout(() => { load(1); load(2); load(3); }, 2500);
+  setTimeout(() => { CARS.forEach((_, i) => { if (i) load(i); }); }, 2500);
 }
 
 function useFallback(i, err) {

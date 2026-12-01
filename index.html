@@ -28,11 +28,18 @@
 
 <header class="hud">
   <a class="hud_logo" href="#top" data-scroll aria-label="Clean n Easy — home">CE</a>
+  <nav class="hud_nav" aria-label="Sections">
+    <a href="#work" data-scroll>Gallery</a>
+    <a href="#services" data-scroll>Services</a>
+    <a href="#why" data-scroll>Why us</a>
+    <a href="#prices" data-scroll>Prices</a>
+    <a href="#contact" data-scroll>Contact</a>
+  </nav>
   <div class="hud_actions">
-    <a class="hud_wa" href="https://wa.me/17133024558" target="_blank" rel="noopener" aria-label="WhatsApp us">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-    </a>
-    <button class="hud_menu" id="burger" aria-label="Open menu" aria-expanded="false">Menu <span class="hud_bars"><i></i><i></i></span></button>
+    <button class="hud_book" data-book aria-label="Book a detail">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+    </button>
+    <button class="hud_menu_link" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
   </div>
 </header>
 
@@ -56,12 +63,12 @@
 <main id="top">
 
   <!-- 1 SHOWCASE HERO — 3D car centre, background colour follows the car -->
-  <section class="showcase" id="showcase" style="background:#D71927">
+  <section class="showcase" id="showcase" style="background:#1686A8">
     <div class="show_top">
       <div class="show_title">
         <p class="show_eyebrow">CLEAN N EASY · LUXURY DETAIL SHOP</p>
-        <h1 class="show_name" id="carName">FERRARI F40</h1>
-        <p class="show_tag" id="carTag">PAINT CORRECTION — MIRROR FINISH</p>
+        <h1 class="show_name" id="carName">MCLAREN SENNA</h1>
+        <p class="show_tag" id="carTag">CERAMIC COATING — DEEP GLOSS</p>
       </div>
       <div class="show_ctas">
         <a class="btn btn_glass" href="#" data-book>Book a detail</a>
@@ -70,23 +77,19 @@
     </div>
     <div class="show_stage" id="showStage">
       <canvas id="carCanvas" aria-label="3D car — drag to rotate"></canvas>
-      <img class="show_fallback" id="carFallback" src="assets/img/lambo.jpg" alt="Red Ferrari after paint correction"/>
+      <img class="show_fallback" id="carFallback" src="assets/img/bmw2.jpg" alt="Red sports car after a ceramic coating"/>
       <div class="show_ring" aria-hidden="true"></div>
       <p class="show_loading" id="carLoading">Loading the car…</p>
-    </div>
-    <div class="show_controls">
-      <button class="show_arrow" id="carPrev" aria-label="Previous car">‹</button>
-      <div class="show_dots" id="carDots" role="tablist" aria-label="Choose a car"></div>
-      <button class="show_arrow" id="carNext" aria-label="Next car">›</button>
-    </div>
-    <div class="show_bottom">
-      <p>We bring your car back to the level it deserves — hand washed, corrected and coated in Rosharon, Texas.</p>
-      <button class="btn btn_glass" id="tourStart">▶ Quick tour · 20 sec</button>
+      <div class="show_controls">
+        <button class="show_arrow" id="carPrev" aria-label="Previous car">‹</button>
+        <div class="show_dots" id="carDots" role="tablist" aria-label="Choose a car"></div>
+        <button class="show_arrow" id="carNext" aria-label="Next car">›</button>
+      </div>
     </div>
   </section>
 
   <!-- 2 CLAIM (dark) -->
-  <section class="claim">
+  <section class="claim" id="why">
     <h2 class="reveal">Your car is premium.<br/>Its shine is not.</h2>
     <div class="claim_side reveal">
       <p>That is exactly the gap we close. Clean n Easy is the luxury detail shop for drivers in Rosharon, Texas — grand opening November 21, fully open and back to serve.</p>
@@ -122,17 +125,40 @@
     </article>
   </section>
 
-  <!-- 4 WALL (dark) -->
-  <section class="wall">
-    <h2 class="wall_title reveal">CARS LEAVE<br/>HERE SHINING</h2>
-    <div class="wall_stack">
-      <figure class="shutter reveal"><img src="assets/img/wash.jpg" alt="Nissan GT-R being pressure washed" loading="lazy"/></figure>
-      <figure class="shutter reveal off"><img src="assets/img/hero.jpg" alt="White BMW M5 detailed" loading="lazy"/></figure>
-      <figure class="shutter reveal"><img src="assets/img/corvette.jpg" alt="Blue Chevrolet Camaro SS in Texas desert light" loading="lazy"/></figure>
-      <figure class="shutter reveal off"><img src="assets/img/mustang.jpg" alt="Ford Mustang front after detailing" loading="lazy"/></figure>
-      <figure class="shutter reveal"><img src="assets/img/interior.jpg" alt="Leather interior being treated" loading="lazy"/></figure>
+  <!-- 4 PICKER (dark panel, Mazda-style: 3D car + trim cards) -->
+  <section class="picker" id="picker">
+    <div class="picker_panel reveal">
+      <div class="picker_top">
+        <span class="picker_brand">CE · CLEAN N EASY</span>
+        <a class="picker_back" href="#services" data-scroll>‹ All services</a>
+        <span class="picker_icons">
+          <a href="https://wa.me/17133024558" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></a>
+          <button id="pickerMenu" aria-label="Open menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </span>
+      </div>
+      <div class="picker_grid">
+        <div class="picker_left">
+          <h2 class="picker_name" id="pickName">MCLAREN SENNA</h2>
+          <div class="picker_stage" id="pickStage">
+            <canvas id="pickCanvas" aria-label="3D car — drag to rotate"></canvas>
+            <p class="picker_loading" id="pickLoading">Loading the car…</p>
+          </div>
+          <div class="picker_stats" id="pickStats"></div>
+        </div>
+        <div class="picker_right">
+          <p class="picker_label">Choose your car</p>
+          <div class="picker_cards">
+            <button class="pick_card on" data-car="0"><img src="assets/img/card-senna.png" alt="McLaren Senna"/><span>Senna</span><i>+</i></button>
+            <button class="pick_card" data-car="1"><img src="assets/img/card-gallardo.png" alt="Lamborghini Gallardo"/><span>Gallardo</span><i>+</i></button>
+            <button class="pick_card" data-car="2"><img src="assets/img/card-gtr.png" alt="Nissan GT-R R35"/><span>GT-R</span><i>+</i></button>
+          </div>
+          <div class="picker_buy">
+            <div class="picker_price"><small>Full service wash</small><b>Cars $35 · Trucks $50</b></div>
+            <a class="btn btn_white" href="#" data-book>Book this car <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
     </div>
-    <a class="btn btn_white reveal" href="#" data-book>Book your slot <span class="arr">→</span></a>
   </section>
 
   <!-- 5 SERVICES (dark, giant type) -->
@@ -259,5 +285,6 @@
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
 <script type="module" src="js/showcase.js"></script>
+<script type="module" src="js/picker.js"></script>
 </body>
 </html>
