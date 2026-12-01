@@ -79,7 +79,7 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 .ulink:hover .arr{transform:translateX(4px)}
 
 /* 1 HERO — built in code to Buddy's reference: dark dock, giant steel wordmark, yellow crane + straps, car hanging centre, side cards */
-.hero4{position:relative;max-width:none;margin:0;padding:0;overflow:hidden;height:min(61.3vw,100svh);min-height:560px;color:#fff;
+.hero4{position:relative;max-width:none;margin:0;padding:0;overflow:hidden;height:min(61.3vw,100vh);height:min(61.3vw,100svh);min-height:560px;color:#fff;
   background:linear-gradient(180deg,#2d3c4c 0%,#1e2a38 42%,#141f2b 72%,#0a1119 100%)}
 .hero4::before{content:"";position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(180deg,#0d141cd9,#070c12);z-index:0}
 .hero4_word{position:absolute;z-index:1;top:11%;left:0;width:100%;text-align:center;font-family:'Anton',sans-serif;font-weight:400;
@@ -116,7 +116,7 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 .hero4_cardR li{font-size:.84rem;line-height:1.45;color:#e8eef4}
 .hero4_cardR li::before{content:"• "}
 @media (max-width:720px){
-  .hero4{height:100svh;min-height:0}
+  .hero4{height:100vh;height:100svh;min-height:0}
   .hero4_word{font-size:18.5vw;top:15.5%}
   .hero4_crane{left:37.5%;top:11.5%;width:26%;height:7.5%}
   .hero4_hook{left:45%;top:25%;width:11%;height:6%}
