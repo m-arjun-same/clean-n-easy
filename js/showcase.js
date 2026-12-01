@@ -1,4 +1,5 @@
-/* Showcase hero: 3D car in the middle, background colour follows the car.
+/* Showcase hero: 3D car in the middle. Background stays the LEONARDO X
+   reference crimson for every car (Buddy's correction) — it never changes. */
    Cars: the shop's downloaded GLB assets, web-compressed. Colours: the
    teal / crimson / cocoa combination Buddy picked, + the shop's gold. */
 const CARS = [
@@ -28,7 +29,6 @@ document.getElementById('carPrev').addEventListener('click', () => go((idx + CAR
 document.getElementById('carNext').addEventListener('click', () => go((idx + 1) % CARS.length));
 
 function paint(i) {
-  section.style.background = CARS[i].color;
   nameEl.textContent = CARS[i].name;
   tagEl.textContent = CARS[i].tag;
   dotsWrap.querySelectorAll('button').forEach((d, j) => d.classList.toggle('on', j === i));
