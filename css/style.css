@@ -154,8 +154,6 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 /* 6 RATES — wash-blue showcase, cards hanging on ropes (flyer-style) */
 .chips{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:4rem}
 .chip{border:1px solid var(--line-ds);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;font-size:.9rem}
-.btn_gold{background:var(--bright);color:#141414;width:100%;justify-content:center}
-.btn_gold:hover{background:var(--accent)}
 .rates{max-width:none;position:relative;overflow:hidden;color:var(--light);
   background:linear-gradient(180deg,#35b6f0 0%,#1290d8 34%,#0b6cb4 68%,#084e86 100%)}
 .rates>*{max-width:var(--max);margin-left:auto;margin-right:auto;position:relative;z-index:2}
@@ -163,25 +161,42 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 .rates_head .rates_kicker{font-size:.78rem;letter-spacing:.34em;font-weight:600;color:#ffffffd9}
 .rates_head h2{font-size:clamp(3rem,7.5vw,6rem);font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;margin-top:1rem;text-shadow:0 6px 30px #063a5e59}
 .rates_head p:not(.rates_kicker){color:#fffffff2;font-size:max(1.15rem,16px);margin:1.2rem auto 0;max-width:52ch}
-.chips_light{justify-content:center;margin-bottom:1rem}
+.chips_light{justify-content:center;margin-bottom:0}
 .chips_light .chip{border-color:#ffffff8c;background:#ffffff14;backdrop-filter:blur(4px)}
-.rate_cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;max-width:1240px;padding-top:8.5rem}
-.rate_card{background:#fdfdfb;color:var(--ink);border-radius:18px;padding:0 1.6rem 1.8rem;text-align:center;position:relative;
-  box-shadow:0 34px 60px #04335a59;transform-origin:50% -130px;will-change:transform}
-.rate_card .rope{position:absolute;left:50%;top:-128px;width:2px;height:128px;transform:translateX(-50%);
-  background:repeating-linear-gradient(180deg,#d8cfc0 0 7px,#b8ab94 7px 14px)}
-.rate_card .rope::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:var(--bright);border:2px solid #14141422}
-.rate_card figure{margin:1.4rem -0.6rem 0;height:190px;border-radius:12px;overflow:hidden;background:var(--stone)}
-.rate_card figure img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.rate_card:hover figure img{transform:scale(1.07)}
-.rate_card h3{font-size:1.9rem;font-weight:800;letter-spacing:.05em;margin-top:1.3rem}
-.rate_card ul{list-style:none;margin:1rem 0 1.4rem;color:var(--muted);font-size:.95rem}
-.rate_card ul li{padding:.34rem 0;border-bottom:1px dashed #232e3026}
-.rate_card ul li:last-child{border-bottom:none}
-.rate_price{display:flex;align-items:center;justify-content:space-between;background:var(--dark);color:var(--light);border-radius:999px;padding:.55rem .6rem .55rem 1.3rem;margin-bottom:1.1rem}
-.rate_price span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-d)}
-.rate_price b{font-size:1.7rem;font-weight:800;background:var(--bright);color:#141414;border-radius:999px;padding:.15em .6em;line-height:1.25}
-.rates_note{text-align:center;margin-top:3.2rem;font-size:1.05rem;color:#ffffffe0;max-width:60ch}
+.rate_cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;max-width:1280px;padding-top:1rem}
+/* hanging cars, flyer-style: two ropes, top-down car, splash, blue price pill */
+.hang{text-align:center;position:relative;transform-origin:50% -80px;will-change:transform}
+.hang_car{position:relative;padding-top:132px}
+.hang_car::before,.hang_car::after{content:"";position:absolute;top:0;width:3px;height:158px;border-radius:2px;
+  background:repeating-linear-gradient(180deg,#e6dcc8 0 7px,#b3a284 7px 14px);box-shadow:0 2px 6px #04335a33}
+.hang_car::before{left:31%;transform:rotate(2.6deg);transform-origin:top center}
+.hang_car::after{right:31%;transform:rotate(-2.6deg);transform-origin:top center}
+.hang_car img{width:84%;height:auto;margin:0 auto;filter:drop-shadow(0 34px 22px #04335a45)}
+.splash{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:96%;height:64px;pointer-events:none;
+  background:
+    radial-gradient(ellipse 34% 60% at 22% 70%,#ffffffd9 0%,#ffffff00 70%),
+    radial-gradient(ellipse 40% 66% at 52% 78%,#fffffff2 0%,#ffffff00 70%),
+    radial-gradient(ellipse 32% 58% at 80% 70%,#ffffffd9 0%,#ffffff00 70%)}
+.splash i{position:absolute;border-radius:50%;background:#ffffffd9;animation:bob 2.6s ease-in-out infinite}
+.splash i:nth-child(1){left:16%;bottom:26px;width:9px;height:9px}
+.splash i:nth-child(2){left:34%;bottom:8px;width:6px;height:6px;animation-delay:.5s}
+.splash i:nth-child(3){left:55%;bottom:30px;width:11px;height:11px;animation-delay:1s}
+.splash i:nth-child(4){left:72%;bottom:10px;width:6px;height:6px;animation-delay:.3s}
+.splash i:nth-child(5){left:86%;bottom:24px;width:8px;height:8px;animation-delay:.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pill{display:flex;align-items:center;gap:.95rem;background:linear-gradient(180deg,#1273c4,#0a56a0);border-radius:20px;
+  padding:.8rem 1.25rem;margin:2rem auto 0;max-width:330px;box-shadow:0 18px 34px #04335a4d;text-align:left;
+  transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.pill:hover{transform:translateY(-3px) scale(1.02)}
+.pill_icon{width:52px;height:52px;border-radius:50%;background:#35b6f0;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pill_icon svg{width:26px;height:26px}
+.pill_text{display:flex;flex-direction:column;line-height:1.05}
+.pill_text small{font-size:.7rem;letter-spacing:.14em;color:#cfe9fb;font-weight:600}
+.pill_text b{font-size:2rem;font-weight:800;color:#fff}
+.hang_inc{margin-top:.95rem;color:#ffffffe0;font-size:.92rem}
+.rates_note{text-align:center;margin-top:3.4rem;font-size:1.05rem;color:#ffffffe0;max-width:60ch}
+.rates_contact{text-align:center;margin-top:1.1rem;font-weight:600;color:#fff}
+.rates_contact a{text-decoration:underline}
 .bubbles i{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid #ffffff70;background:#ffffff14;animation:rise linear infinite;z-index:1}
 .bubbles i:nth-child(1){left:6%;width:22px;height:22px;animation-duration:11s}
 .bubbles i:nth-child(2){left:16%;width:12px;height:12px;animation-duration:8s;animation-delay:1.4s}
@@ -227,7 +242,7 @@ dialog.book form .btn{width:100%;justify-content:center;margin-top:.4rem}
   .case figure,.case_meta{width:100%}
   .sticker{right:.8rem}
   .wall_stack figure{width:88%}
-  .rate_cards{grid-template-columns:1fr;max-width:520px;gap:9.5rem;padding-top:8.5rem}
+  .rate_cards{grid-template-columns:1fr;max-width:480px;gap:4.5rem;padding-top:1.5rem}
   .footer_grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
@@ -256,7 +271,8 @@ dialog.book form .btn{width:100%;justify-content:center;margin-top:.4rem}
   .svc_desc{margin-left:0;text-align:left;order:3;flex-basis:100%}
   .price_card{padding:2rem 1.5rem;gap:1.75rem}
   .price_nums b{font-size:2.3rem}
-  .rate_card figure{height:160px}
+  .hang_car{padding-top:110px}
+  .hang_car::before,.hang_car::after{height:134px}
   .footer_grid{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){

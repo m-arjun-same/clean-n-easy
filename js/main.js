@@ -55,8 +55,8 @@ document.documentElement.classList.add('js');
       ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true,
         onEnter: function(){ el.classList.add('on'); } });
     });
-    /* rates: cards drop in on their ropes with an elastic settle, then sway like they're hanging */
-    var rateCards = gsap.utils.toArray('.rate_card');
+    /* rates: cars drop in on their ropes with an elastic settle, then sway like they're hanging */
+    var rateCards = gsap.utils.toArray('.hang');
     if (rateCards.length) {
       gsap.fromTo(rateCards, { y: -170, opacity: 0 }, { y: 0, opacity: 1, duration: 1.5, ease: 'elastic.out(1,.55)', stagger: .18,
         scrollTrigger: { trigger: '.rate_cards', start: 'top 85%', once: true } });
