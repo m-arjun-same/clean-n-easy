@@ -78,22 +78,10 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 .ulink .arr{transition:transform .3s}
 .ulink:hover .arr{transform:translateX(4px)}
 
-/* 1 HERO — giant clean n easy wordmark on dark slate, car centred over the type */
-.hero2{position:relative;min-height:100svh;max-width:none;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6rem 0 4rem;color:#fff;background:
-  radial-gradient(120% 90% at 50% 30%,#2b3d4f 0%,#1b2836 46%,#101922 78%,#0a1119 100%)}
-.hero2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,#060b11cc);pointer-events:none}
-.hero2_word{position:relative;z-index:1;font-weight:800;text-transform:lowercase;white-space:nowrap;line-height:.86;letter-spacing:-.015em;
-  font-size:15.2vw;margin-top:-4vh;
-  background:linear-gradient(180deg,#f2f6fa 15%,#b3c3d4 52%,#71879c 88%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero2_car{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:2;width:min(520px,44vw);height:auto;
-  filter:drop-shadow(0 34px 30px #00000080)}
-.hero2_sub{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:3;font-size:.72rem;letter-spacing:.3em;color:#ffffffa6;white-space:nowrap}
-@media (max-width:720px){
-  .hero2_word{font-size:15.5vw;margin-top:-16vh}
-  .hero2_car{width:82vw;top:52%}
-  .hero2_sub{font-size:.56rem;letter-spacing:.18em}
-}
+/* 1 HERO — Buddy's exact reference image, full-bleed; the image's baked top bar is cropped so the real header sits clean on top */
+.hero3{position:relative;max-width:none;margin:0;padding:0;overflow:hidden;background:#0d1620;line-height:0}
+.hero3_img{width:100%;height:auto;display:block;margin-top:-5.6vw}
+.hero3_h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* 2 CLAIM — dark, headline left, side copy right-bottom */
 .claim{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:end;background:#1686A8;max-width:none;padding-inline:max(var(--h-pad),calc((100% - var(--max))/2 + var(--h-pad)));color:#fff}
 .claim h2{font-size:4rem;font-weight:800;line-height:var(--lh-heading);letter-spacing:-.02em}
