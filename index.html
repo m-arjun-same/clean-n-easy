@@ -7,7 +7,13 @@
 <meta name="description" content="Clean n Easy Luxury Detail Shop — hand wash, paint correction, ceramic coating, interior detailing and tire & wheel cleaning in Rosharon, Texas. Drive Clean. Ride Easy."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
 <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
@@ -49,24 +55,33 @@
 
 <main id="top">
 
-  <!-- 1 HERO (dark) -->
-  <section class="hero" data-hero>
-    <h1 class="hero_type" id="heroType">
-      <span class="hl hl1">WE DETAIL</span>
-      <span class="hl hl2">YOUR</span>
-      <span class="hl hl3">CAR.</span>
-    </h1>
-    <figure class="hero_card" id="heroCard" aria-hidden="true">
-      <img src="assets/img/handwash.jpg" alt=""/>
-      <img src="assets/img/polish.jpg" alt=""/>
-      <figcaption>DETAIL LIKE A PRO</figcaption>
-    </figure>
-    <div class="hero_bottom">
-      <p class="hero_claim">We bring your car back to the level it deserves: hand washed, corrected and coated — a finish that flashes, and premium care that brings you back.</p>
-      <div class="hero_ctas">
-        <a class="btn btn_white" href="#" data-book>Book a detail <span class="arr">→</span></a>
-        <button class="btn btn_outline" id="tourStart">▶ Quick tour · 20 sec</button>
+  <!-- 1 SHOWCASE HERO — 3D car centre, background colour follows the car -->
+  <section class="showcase" id="showcase" style="background:#D71927">
+    <div class="show_top">
+      <div class="show_title">
+        <p class="show_eyebrow">CLEAN N EASY · LUXURY DETAIL SHOP</p>
+        <h1 class="show_name" id="carName">FERRARI F40</h1>
+        <p class="show_tag" id="carTag">PAINT CORRECTION — MIRROR FINISH</p>
       </div>
+      <div class="show_ctas">
+        <a class="btn btn_glass" href="#" data-book>Book a detail</a>
+        <a class="btn btn_glass" href="#services" data-scroll>View services</a>
+      </div>
+    </div>
+    <div class="show_stage" id="showStage">
+      <canvas id="carCanvas" aria-label="3D car — drag to rotate"></canvas>
+      <img class="show_fallback" id="carFallback" src="assets/img/lambo.jpg" alt="Red Ferrari after paint correction"/>
+      <div class="show_ring" aria-hidden="true"></div>
+      <p class="show_loading" id="carLoading">Loading the car…</p>
+    </div>
+    <div class="show_controls">
+      <button class="show_arrow" id="carPrev" aria-label="Previous car">‹</button>
+      <div class="show_dots" id="carDots" role="tablist" aria-label="Choose a car"></div>
+      <button class="show_arrow" id="carNext" aria-label="Next car">›</button>
+    </div>
+    <div class="show_bottom">
+      <p>We bring your car back to the level it deserves — hand washed, corrected and coated in Rosharon, Texas.</p>
+      <button class="btn btn_glass" id="tourStart">▶ Quick tour · 20 sec</button>
     </div>
   </section>
 
@@ -134,7 +149,7 @@
       <a class="svc reveal" href="#" data-book><span class="svc_name">WHEELS</span><span class="svc_desc">Tire &amp; wheel cleaning — the finish that shows.</span><span class="arr">→</span></a>
     </div>
 
-    <div class="price_card reveal" id="prices">
+    <div class="price_card reveal">
       <div class="price_main">
         <h3>Full Service — Wash &amp; Tire Shine included</h3>
         <p>Hand wash, tire shine, detailing, interior &amp; exterior. Bring the grand-opening flyer and your spray wax is free.</p>
@@ -147,32 +162,58 @@
     </div>
   </section>
 
-  <!-- 6 JURY (dark, giant quotes) -->
-  <section class="jury">
-    <div class="sec_head light reveal">
-      <h2>The jury is shining. Our drivers too.</h2>
-      <p>Fully open — and back to serve. The standard every car leaves with.</p>
+  <!-- 6 RATES SHOWCASE (wash-blue, hanging cards — like the flyer) -->
+  <section class="rates" id="prices">
+    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sec_head rates_head reveal">
+      <p class="rates_kicker">CLEAN N EASY · ROSHARON, TEXAS</p>
+      <h2>Time to shine.</h2>
+      <p>Full service, one stop — every wash done by hand. Drive clean, ride easy.</p>
     </div>
-    <div class="chips reveal">
+    <div class="chips chips_light reveal">
       <span class="chip">Grand Opening · Nov 21</span>
-      <span class="chip">Free Spray Wax with Flyer</span>
       <span class="chip">Fully Open — Back to Serve</span>
       <span class="chip">Detail Like a Pro</span>
     </div>
-    <div class="quotes">
-      <blockquote class="reveal">
-        <p>Drive clean. Ride easy. That is the whole promise — and we keep it on every single car that rolls in.</p>
-        <footer><span class="who"><b>The Clean n Easy way</b><i>Our promise, from the flyer</i></span><a class="ulink" href="#services" data-scroll>See the service <span class="arr">→</span></a></footer>
-      </blockquote>
-      <blockquote class="reveal">
-        <p>Premium care. Unmatched quality. No shortcuts, no rushed bays, no tunnel wash touching your paint.</p>
-        <footer><span class="who"><b>Our standard</b><i>Hand wash &amp; detail, Rosharon TX</i></span><a class="ulink" href="#services" data-scroll>See the service <span class="arr">→</span></a></footer>
-      </blockquote>
-      <blockquote class="reveal">
-        <p>Hand wash, tire shine, interior &amp; exterior — full service, one stop, cars $35 and trucks $50.</p>
-        <footer><span class="who"><b>Full service</b><i>What the price includes</i></span><a class="ulink" href="#prices" data-scroll>See the prices <span class="arr">→</span></a></footer>
-      </blockquote>
+    <div class="rate_cards">
+      <article class="rate_card sway">
+        <span class="rope" aria-hidden="true"></span>
+        <figure><img src="assets/img/mustang.jpg" alt="Ford Mustang after a full service wash" loading="lazy"/></figure>
+        <h3>CARS</h3>
+        <ul>
+          <li>Hand wash, panel by panel</li>
+          <li>Tire shine &amp; wheels</li>
+          <li>Interior &amp; exterior detail</li>
+        </ul>
+        <p class="rate_price"><span>Full service</span><b>$35</b></p>
+        <a class="btn btn_gold" href="#" data-book>Book a car <span class="arr">→</span></a>
+      </article>
+      <article class="rate_card sway">
+        <span class="rope" aria-hidden="true"></span>
+        <figure><img src="assets/img/wash.jpg" alt="Nissan GT-R being hand washed" loading="lazy"/></figure>
+        <h3>TRUCKS</h3>
+        <ul>
+          <li>Hand wash, panel by panel</li>
+          <li>Tire shine &amp; wheels</li>
+          <li>Interior &amp; exterior detail</li>
+        </ul>
+        <p class="rate_price"><span>Full service</span><b>$50</b></p>
+        <a class="btn btn_gold" href="#" data-book>Book a truck <span class="arr">→</span></a>
+      </article>
+      <article class="rate_card sway">
+        <span class="rope" aria-hidden="true"></span>
+        <figure><img src="assets/img/polish.jpg" alt="Man polishing a black car in the detailing bay" loading="lazy"/></figure>
+        <h3>SPRAY WAX</h3>
+        <ul>
+          <li>Grand-opening special</li>
+          <li>Bring the flyer to the shop</li>
+          <li>On any full service wash</li>
+        </ul>
+        <p class="rate_price"><span>With the flyer</span><b>FREE</b></p>
+        <a class="btn btn_gold" href="#" data-book>Claim yours <span class="arr">→</span></a>
+      </article>
     </div>
+    <p class="rates_note reveal">Premium care. Unmatched quality. No shortcuts, no rushed bays, no tunnel wash touching your paint.</p>
   </section>
 
   <!-- 7 FOOTER (dark) -->
@@ -219,5 +260,6 @@
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
+<script type="module" src="js/showcase.js"></script>
 </body>
 </html>

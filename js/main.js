@@ -34,24 +34,6 @@ document.documentElement.classList.add('js');
       onComplete: function(){ loader.remove(); document.body.style.overflow=''; } });
   }
 
-  /* hero type fit: one size for all lines, longest line ("CAR." row) fills the width */
-  function fitHero(){
-    var t = document.getElementById('heroType');
-    if (!t) return;
-    var lines = t.querySelectorAll('.hl');
-    var max = innerWidth > 720 ? Math.min(250, innerHeight * .168) : 120;
-    var size = max;
-    t.style.fontSize = size + 'px';
-    var widest = 0;
-    lines.forEach(function(l){ widest = Math.max(widest, l.scrollWidth); });
-    while (size > 34 && widest > t.clientWidth + 2) {
-      size -= 4; t.style.fontSize = size + 'px';
-      widest = 0;
-      lines.forEach(function(l){ widest = Math.max(widest, l.scrollWidth); });
-    }
-  }
-  fitHero(); addEventListener('resize', fitHero);
-
   /* HUD states: logo after hero, dark-on-light over the cases section */
   var cases = document.querySelector('.cases');
   function hudState(){
@@ -73,10 +55,18 @@ document.documentElement.classList.add('js');
       ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true,
         onEnter: function(){ el.classList.add('on'); } });
     });
-    /* floating hero card: gentle float + scroll drift, like the reference showcase */
-    gsap.to('#heroCard', { y: -14, rotation: -3.2, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.to('#heroCard', { yPercent: 26, ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    /* rates: cards drop in on their ropes with an elastic settle, then sway like they're hanging */
+    var rateCards = gsap.utils.toArray('.rate_card');
+    if (rateCards.length) {
+      gsap.fromTo(rateCards, { y: -170, opacity: 0 }, { y: 0, opacity: 1, duration: 1.5, ease: 'elastic.out(1,.55)', stagger: .18,
+        scrollTrigger: { trigger: '.rate_cards', start: 'top 85%', once: true } });
+      ScrollTrigger.create({ trigger: '.rate_cards', start: 'top 85%', once: true,
+        onEnter: function(){
+          rateCards.forEach(function(c, i){
+            gsap.to(c, { rotation: i % 2 ? -1.4 : 1.4, duration: 2.3 + i * .4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 + i * .3 });
+          });
+        } });
+    }
     /* wall drift */
     gsap.utils.toArray('.wall_stack figure').forEach(function(el, i){
       gsap.fromTo(el, { y: 22 }, { y: -12, ease: 'none',

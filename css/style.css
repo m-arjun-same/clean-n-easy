@@ -72,20 +72,33 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 .ulink .arr{transition:transform .3s}
 .ulink:hover .arr{transform:translateX(4px)}
 
-/* 1 HERO — dark, giant staggered caps, tilted floating card */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:5rem;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:url("../assets/img/polish.jpg") center 30%/cover no-repeat;opacity:.38;z-index:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0f10b3 0%,#0b0f1066 45%,var(--dark) 96%);z-index:0}
-.hero_type{font-weight:800;text-transform:uppercase;line-height:var(--lh-display);letter-spacing:-.015em;color:var(--light);position:relative;z-index:1}
-.hero_type .hl{display:block}
-.hero_type .hl2{margin-left:12%}
-.hero_type .hl3{text-align:right}
-.hero_card{position:absolute;z-index:2;right:6%;top:20%;width:min(360px,26vw);aspect-ratio:4/4.6;background:#10181a;border:1px solid var(--line-d);border-radius:6px;overflow:hidden;transform:rotate(-5deg);display:grid;grid-template-rows:1fr 1fr auto;box-shadow:0 40px 80px #00000080}
-.hero_card img{min-height:0}
-.hero_card figcaption{padding:.8rem 1rem;font-weight:800;letter-spacing:.06em;font-size:.85rem;color:var(--light)}
-.hero_bottom{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;flex-wrap:wrap;margin-top:2.2rem}
-.hero_claim{max-width:40ch;color:var(--light);font-size:1rem}
-.hero_ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+/* 1 SHOWCASE HERO — 3D car centre, full background colour follows the car */
+.showcase{min-height:100svh;display:flex;flex-direction:column;padding-top:6.5rem;position:relative;overflow:hidden;transition:background .8s ease;color:var(--light)}
+.showcase::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 65% at 50% 42%,#ffffff2e 0%,#00000000 55%,#00000038 100%);pointer-events:none}
+.show_top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:nowrap}
+.show_title{min-width:0}
+.show_ctas{flex-shrink:0}
+.show_eyebrow{font-size:.75rem;letter-spacing:.34em;color:#ffffffe0;font-weight:600}
+.show_name{font-weight:300;font-size:clamp(2.6rem,6.5vw,5.2rem);letter-spacing:.06em;line-height:1.05;text-transform:uppercase;margin-top:.6rem}
+.show_tag{letter-spacing:.3em;font-size:.8rem;color:#ffffffe0;margin-top:.7rem}
+.btn_glass{border-color:#ffffff8c;color:var(--light);background:#ffffff14;backdrop-filter:blur(6px)}
+.btn_glass:hover{border-color:#fff;background:#ffffff2b}
+.show_ctas{display:flex;gap:.7rem;flex-wrap:wrap}
+.show_stage{position:relative;z-index:2;flex:1;min-height:340px;margin-top:-1rem}
+#carCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#carCanvas:active{cursor:grabbing}
+.show_fallback{position:absolute;inset:8% 12%;width:76%;height:84%;object-fit:cover;border-radius:6px}
+.show_fallback[hidden]{display:none}
+.show_ring{position:absolute;left:50%;bottom:9%;width:min(880px,86%);aspect-ratio:4.4/1;transform:translateX(-50%);border:1.5px solid #ffffff9e;border-radius:50%;pointer-events:none}
+.show_loading{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);letter-spacing:.24em;font-size:.75rem;color:#ffffffe0;text-transform:uppercase}
+.show_controls{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:1.1rem;margin-top:.4rem}
+.show_arrow{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff8c;background:#ffffff14;color:var(--light);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .3s,transform .3s}
+.show_arrow:hover{background:#ffffff2b;transform:scale(1.06)}
+.show_dots{display:flex;gap:.55rem}
+.show_dots button{width:11px;height:11px;border-radius:50%;border:1.5px solid #ffffffb8;background:transparent;cursor:pointer;padding:0;transition:background .3s,transform .3s}
+.show_dots button.on{background:#fff;transform:scale(1.25)}
+.show_bottom{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;flex-wrap:wrap;margin-top:1.6rem}
+.show_bottom p{max-width:42ch;font-size:.98rem;color:#fffffff2}
 
 /* 2 CLAIM — dark, headline left, side copy right-bottom */
 .claim{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:end}
@@ -138,16 +151,47 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 .price_nums b{font-size:3rem;font-weight:800;line-height:1.1;color:var(--accent)}
 .price_card .btn_white{background:var(--dark);color:var(--light)}
 
-/* 6 JURY — dark, giant quotes */
+/* 6 RATES — wash-blue showcase, cards hanging on ropes (flyer-style) */
 .chips{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:4rem}
 .chip{border:1px solid var(--line-ds);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;font-size:.9rem}
-.quotes blockquote{padding:3.2rem 0;border-top:1px solid var(--line-d)}
-.quotes blockquote:first-child{border-top:none;padding-top:0}
-.quotes blockquote>p{font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.3;font-weight:400;max-width:26em}
-.quotes footer{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:2rem}
-.who b{display:block;font-size:1rem}
-.who i{font-style:normal;color:var(--muted-d);font-size:.9rem}
-.quotes .ulink{color:var(--light)}
+.btn_gold{background:var(--bright);color:#141414;width:100%;justify-content:center}
+.btn_gold:hover{background:var(--accent)}
+.rates{max-width:none;position:relative;overflow:hidden;color:var(--light);
+  background:linear-gradient(180deg,#35b6f0 0%,#1290d8 34%,#0b6cb4 68%,#084e86 100%)}
+.rates>*{max-width:var(--max);margin-left:auto;margin-right:auto;position:relative;z-index:2}
+.rates_head{text-align:center;margin-bottom:2.2rem}
+.rates_head .rates_kicker{font-size:.78rem;letter-spacing:.34em;font-weight:600;color:#ffffffd9}
+.rates_head h2{font-size:clamp(3rem,7.5vw,6rem);font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;margin-top:1rem;text-shadow:0 6px 30px #063a5e59}
+.rates_head p:not(.rates_kicker){color:#fffffff2;font-size:max(1.15rem,16px);margin:1.2rem auto 0;max-width:52ch}
+.chips_light{justify-content:center;margin-bottom:1rem}
+.chips_light .chip{border-color:#ffffff8c;background:#ffffff14;backdrop-filter:blur(4px)}
+.rate_cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;max-width:1240px;padding-top:8.5rem}
+.rate_card{background:#fdfdfb;color:var(--ink);border-radius:18px;padding:0 1.6rem 1.8rem;text-align:center;position:relative;
+  box-shadow:0 34px 60px #04335a59;transform-origin:50% -130px;will-change:transform}
+.rate_card .rope{position:absolute;left:50%;top:-128px;width:2px;height:128px;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,#d8cfc0 0 7px,#b8ab94 7px 14px)}
+.rate_card .rope::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:var(--bright);border:2px solid #14141422}
+.rate_card figure{margin:1.4rem -0.6rem 0;height:190px;border-radius:12px;overflow:hidden;background:var(--stone)}
+.rate_card figure img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.rate_card:hover figure img{transform:scale(1.07)}
+.rate_card h3{font-size:1.9rem;font-weight:800;letter-spacing:.05em;margin-top:1.3rem}
+.rate_card ul{list-style:none;margin:1rem 0 1.4rem;color:var(--muted);font-size:.95rem}
+.rate_card ul li{padding:.34rem 0;border-bottom:1px dashed #232e3026}
+.rate_card ul li:last-child{border-bottom:none}
+.rate_price{display:flex;align-items:center;justify-content:space-between;background:var(--dark);color:var(--light);border-radius:999px;padding:.55rem .6rem .55rem 1.3rem;margin-bottom:1.1rem}
+.rate_price span{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-d)}
+.rate_price b{font-size:1.7rem;font-weight:800;background:var(--bright);color:#141414;border-radius:999px;padding:.15em .6em;line-height:1.25}
+.rates_note{text-align:center;margin-top:3.2rem;font-size:1.05rem;color:#ffffffe0;max-width:60ch}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid #ffffff70;background:#ffffff14;animation:rise linear infinite;z-index:1}
+.bubbles i:nth-child(1){left:6%;width:22px;height:22px;animation-duration:11s}
+.bubbles i:nth-child(2){left:16%;width:12px;height:12px;animation-duration:8s;animation-delay:1.4s}
+.bubbles i:nth-child(3){left:31%;width:30px;height:30px;animation-duration:13s;animation-delay:2.2s}
+.bubbles i:nth-child(4){left:48%;width:14px;height:14px;animation-duration:9s;animation-delay:.6s}
+.bubbles i:nth-child(5){left:63%;width:24px;height:24px;animation-duration:12s;animation-delay:3s}
+.bubbles i:nth-child(6){left:76%;width:10px;height:10px;animation-duration:7.5s;animation-delay:1s}
+.bubbles i:nth-child(7){left:88%;width:28px;height:28px;animation-duration:14s;animation-delay:2.6s}
+.bubbles i:nth-child(8){left:95%;width:13px;height:13px;animation-duration:8.6s;animation-delay:.2s}
+@keyframes rise{to{transform:translateY(-115vh) translateX(14px)}}
 
 /* 7 FOOTER — dark */
 footer.footer{padding-bottom:2rem;border-top:1px solid var(--line-d)}
@@ -183,6 +227,7 @@ dialog.book form .btn{width:100%;justify-content:center;margin-top:.4rem}
   .case figure,.case_meta{width:100%}
   .sticker{right:.8rem}
   .wall_stack figure{width:88%}
+  .rate_cards{grid-template-columns:1fr;max-width:520px;gap:9.5rem;padding-top:8.5rem}
   .footer_grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
@@ -194,10 +239,11 @@ dialog.book form .btn{width:100%;justify-content:center;margin-top:.4rem}
   .hud_menu{height:44px;padding:0 1.05rem}
   .hud_menu{font-size:0}
   .hud_menu .hud_bars{gap:6px}
-  .hero{padding-top:6rem;justify-content:flex-start}
-  .hero_card{position:relative;right:auto;top:auto;width:min(300px,74vw);margin:2rem 0 0 auto}
-  .hero_bottom{margin-top:2.2rem}
-  .hero_ctas .btn{flex:1;justify-content:center}
+  .showcase{padding-top:5.5rem}
+  .show_top{flex-wrap:wrap}
+  .show_stage{min-height:300px}
+  .show_ctas .btn{flex:1;justify-content:center}
+  .show_bottom .btn{width:100%;justify-content:center}
   .sec_head h2,.claim h2{font-size:2.1rem}
   .sec_head{margin-bottom:2.2rem}
   .case{margin-bottom:3.5rem}
@@ -210,11 +256,12 @@ dialog.book form .btn{width:100%;justify-content:center;margin-top:.4rem}
   .svc_desc{margin-left:0;text-align:left;order:3;flex-basis:100%}
   .price_card{padding:2rem 1.5rem;gap:1.75rem}
   .price_nums b{font-size:2.3rem}
-  .quotes footer{flex-direction:column;align-items:flex-start;gap:1rem}
+  .rate_card figure{height:160px}
   .footer_grid{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
   .loader{display:none}
+  .bubbles i{animation:none}
   .js .reveal{opacity:1;transform:none}
   .shutter::after{display:none}
 }
