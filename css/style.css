@@ -80,14 +80,8 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
 
 /* 1 WASH HERO — LET'S WASH N' ROLL: top-down car over giant type on water */
 .washhero{position:relative;min-height:100svh;max-width:none;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:7rem var(--h-pad) 5rem;color:#fff;background:
-  radial-gradient(1100px 620px at 50% 42%,#10586b 0%,#0a3a49 42%,#06222d 68%,#04161d 100%)}
-.washhero::before{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(93deg,transparent 0 130px,#ffffff10 130px 138px,transparent 138px 290px,#ffffff08 290px 296px,transparent 296px 430px);
-  filter:blur(1px)}
-.washhero::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(340px 130px at 18% 22%,#ffffff14,transparent 70%),
-  radial-gradient(420px 150px at 84% 68%,#ffffff12,transparent 70%),
-  radial-gradient(260px 100px at 68% 14%,#ffffff10,transparent 70%)}
+  linear-gradient(rgba(4,26,34,.52),rgba(3,20,27,.30) 45%,rgba(3,18,24,.58)),
+  url('../assets/img/water.jpg') center/cover no-repeat,#04161d}
 .wash_ring{position:absolute;left:50%;top:54%;width:min(780px,86vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
   background:radial-gradient(closest-side,transparent 56%,#ffffff1f 64%,#ffffff47 70%,#ffffff14 76%,transparent 84%);
   filter:blur(3px);animation:washspin 46s linear infinite}
