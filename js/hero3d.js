@@ -20,7 +20,7 @@ html.h3light header{color:#161616!important}
 .rl-name span{color:#E63E21}
 .rl-pct{color:#F2F1ED;font-size:52px;font-weight:900;line-height:1}
 .rl-sub{color:rgba(242,241,237,.55);font-size:10px;letter-spacing:.32em;text-indent:.32em}
-.hero3d-slot{height:min(61.3vw,100vh);height:min(61.3vw,100svh);min-height:560px}
+.hero3d-slot{max-width:none;width:100%;margin:0;height:min(61.3vw,100vh);height:min(61.3vw,100svh);min-height:560px}
 section.hero3d-on{position:relative!important}
 .hero3d{position:absolute;inset:0;z-index:60;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#F4F4F4 57%,#DEDEDE 100%);font-family:var(--font-geist-sans,'Geist',Arial,sans-serif);color:#161616}
 .h3-nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:24px 42px;opacity:0;transform:translateY(-12px);transition:opacity .8s ease,transform .8s ease}
