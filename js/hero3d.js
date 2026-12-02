@@ -135,15 +135,6 @@ function build(section) {
   const el = document.createElement('div');
   el.className = 'hero3d';
   el.innerHTML = `
-    <nav class="h3-nav">
-      <a class="h3-logo" href="#" data-act="top">${LOGO_ICON}CLEAN N EASY</a>
-      <div class="h3-links">
-        <a href="#" data-act="top">Home</a>
-        <a href="#" data-act="services">Services</a>
-        <a href="https://instagram.com/cleaneasy00" target="_blank" rel="noopener">Work</a>
-        <a href="https://wa.me/17133024558" target="_blank" rel="noopener">Contact</a>
-      </div>
-    </nav>
     <h2 class="h3-word h3-luxury"><span class="wi">LUXURY</span></h2>
     <div class="h3-stage">
       <canvas id="h3canvas"></canvas>
