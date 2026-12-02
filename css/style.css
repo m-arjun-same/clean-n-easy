@@ -203,14 +203,28 @@ section,footer.footer{max-width:var(--max);margin:0 auto;padding:7rem var(--h-pa
   .picker_buy{margin-top:2rem}
 }
 @media (max-width:720px){
-  .picker_left{padding:1.3rem 1.2rem 1.6rem;clip-path:none}
+  .picker_left{padding:1.2rem 1.1rem 1.3rem;clip-path:none}
   .picker_rail{display:none}
-  .picker_right{padding:1.3rem 1.2rem 1.6rem}
-  .picker_cards{flex-direction:column}
-  .pick_card{clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
-  .pick_card img{height:96px}
-  .picker_buy{flex-wrap:wrap}
-  .picker_continue{margin-left:0}
+  .picker_name{font-size:1.35rem;margin-top:1rem}
+  .picker_stage{margin-top:.5rem;text-align:center}
+  .picker_stage img{max-width:290px;margin:0 auto}
+  .picker_stats{gap:1rem;flex-wrap:nowrap;margin-top:.8rem;padding-top:.9rem}
+  .picker_stats>div{flex:1;min-width:0}
+  .picker_stats b{font-size:1rem}
+  .picker_stats span{font-size:.7rem}
+  .picker_right{padding:1.2rem 1.1rem 1.3rem}
+  .picker_label{margin-top:1.1rem;font-size:.88rem}
+  .picker_toggle{margin-top:.55rem}
+  .picker_toggle button{padding:.38rem 1.1rem}
+  .picker_cards{flex-direction:row;gap:.55rem;margin-top:.7rem}
+  .pick_card{padding:.55rem .45rem .5rem;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+  .pick_card img{height:44px}
+  .pick_row{margin-top:.3rem;padding:0 .1rem}
+  .pick_row span{font-size:.78rem}
+  .pick_row i{width:20px;height:20px;font-size:.85rem}
+  .picker_buy{flex-wrap:wrap;gap:.8rem;margin-top:1.1rem;padding-top:1rem}
+  .picker_price b{font-size:.95rem}
+  .picker_continue{margin-left:auto;padding:.65rem 1.05rem;font-size:.85rem}
 }
 
 /* 5 SERVICES — crimson band, giant caps rows */
