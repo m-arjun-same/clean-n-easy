@@ -63,33 +63,9 @@
 <main id="top">
 
   <!-- 1 HERO — built in code to Buddy's reference: giant wordmark, crane-lifted car, side cards; Clean n Easy theme -->
-  <section class="hero4" id="top">
-    <h1 class="hero4_word">clean n easy</h1>
-    <svg class="hero4_straps" viewBox="0 0 1450 889" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M700 196 L712 289 M742 196 L736 289 M672 390 L512 560 M768 390 L966 560 M690 396 L676 448 M750 396 L880 440" stroke="#10151b" stroke-width="9" fill="none"/>
-    </svg>
-    <svg class="hero4_straps_m" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M185 160 L188 211 M205 160 L202 211 M185 262 L84 474 M205 262 L321 474 M188 262 L160 400 M202 262 L240 400" stroke="#10151b" stroke-width="4" fill="none"/>
-    </svg>
-    <div class="hero4_crane" aria-hidden="true"></div>
-    <div class="hero4_hook" aria-hidden="true"></div>
-    <img class="hero4_car" src="assets/img/side-senna.png" alt="Blue McLaren Senna in side profile, lifted by the crane straps"/>
-    <div class="hero4_shadow" aria-hidden="true"></div>
-    <div class="hero4_badge">
-      <small>GRAND OPENING</small>
-      <b>Nov 21</b>
-    </div>
-    <div class="hero4_cardL">
-      <p>Premium care.<br/>Unmatched quality.</p>
-      <button class="hero4_book" type="button" data-book>BOOK NOW</button>
-    </div>
-    <div class="hero4_cardR">
-      <img src="assets/img/polish.jpg" alt="Paint polishing at Clean n Easy" loading="lazy"/>
-      <ul>
-        <li>Hand wash &amp; detail</li>
-        <li>Ceramic coating</li>
-      </ul>
-    </div>
+  <!-- 1 HERO — the BREEZY LUXURY / CAR WASH hero (ported from the mirror project at Buddy's order): white composition, top-down 3D cars, price band -->
+  <section class="hero3d-slot" id="hero3d-slot">
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Clean n Easy — Luxury Car Wash &amp; Auto Detailing in Rosharon, Texas</h1>
   </section>
 
   <!-- 2 CLAIM (dark) -->
@@ -302,5 +278,6 @@
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/main.js?v=15"></script>
 <script src="js/picker.js?v=15"></script>
+<script type="importmap">{"imports":{"three":"/clean-n-easy/assets/hero3d/three/three.module.js","three/addons/":"/clean-n-easy/assets/hero3d/three/addons/"}}</script><script type="module" src="/clean-n-easy/js/hero3d.js?v=1"></script>
 </body>
 </html>
