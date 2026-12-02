@@ -320,7 +320,7 @@ async function init3D(el) {
         loadEl.style.display = 'none';
         slideIn();
         scheduleAuto();
-      } catch (e) { loadEl.textContent = '3D UNAVAILABLE'; }
+      } catch (e) { loadEl.textContent = '3D ERR: ' + (e && e.message || e); }
     }
     function next() {
       if (anim) return;
@@ -359,7 +359,7 @@ async function init3D(el) {
 
     show(0);
     CARS.forEach((c, i) => { if (i) setTimeout(() => load(i), 2500 * i); });  /* warm cache, staggered */
-  } catch (e) { loadEl.textContent = '3D UNAVAILABLE'; }
+  } catch (e) { loadEl.textContent = '3D ERR: ' + (e && e.message || e); }
 }
 
 /* Static site: mount straight into the hero slot. */
